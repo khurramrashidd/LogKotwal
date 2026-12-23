@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}{% block title %}API · OpenEnv · MCP{% endblock %}
+{% block content %}{{ ui.head(L('For developers', 'डेवलपर के लिए', 'ڈویلپر کے لیے'), 'OpenEnv · API · MCP · plugins', 'code') }}<div class="wrap narrow section stack">
+<section class="card"><h2>OpenEnv</h2><p>{{ L('LogKotwal is a standard OpenEnv environment (openenv 1.x). Use this server for a try, and your own computer for training.', 'LogKotwal एक मानक OpenEnv environment है (openenv 1.x)। आज़माने के लिए यह सर्वर, सिखाने के लिए अपना कंप्यूटर इस्तेमाल कीजिए।', 'LogKotwal ایک معیاری OpenEnv environment ہے (openenv 1.x)۔ آزمانے کے لیے یہ سرور، سکھانے کے لیے اپنا کمپیوٹر استعمال کریں۔') }}</p><pre dir="ltr">from logkotwal.client import LogKotwalEnv
+from logkotwal.models import AnalystAction
+
+# Wake the free server first: open {{ APP_URL }}/env/health
+with LogKotwalEnv(base_url="{{ APP_URL }}/env").sync() as env:
+    first = env.reset(seed=7, level="hard")          # same seed, same case
+    step = env.step(AnalystAction(tool="count", by="ip", status="401"))
+    print(step.observation.text)
+    end = env.step(AnalystAction(tool="verdict", kind="brute_force",
+                                 names=["203.0.113.7"], evidence=["L0042"], confidence=0.8))
+    print(end.reward)                                 # 0 to 1</pre><p class="small">reset: <code>seed, level, kind, family, org, rush, traps, adaptive, stealth, noise, volume, max_steps</code> · <a href="/env/docs">/env/docs</a> · <a href="/env/schema">/env/schema</a></p></section>
+<section class="card"><h2>{{ L('Command line', 'कमांड लाइन', 'کمانڈ لائن') }}</h2><pre dir="ltr">python -m logkotwal bench --agent veteran
+python -m logkotwal bench --service groq --cases 40 --gap 3
+python -m logkotwal bench --service ollama --model qwen2.5:7b --sweep 20 --traps 20
+python -m logkotwal show --seed 7 --level hard --answer
+python -m logkotwal dataset --cases 500 --out logs.zip</pre></section>
+<section class="card"><h2>MCP</h2><p>{{ L('Lets Claude Desktop, Claude Code, VS Code or Cursor play cases and check logs. Runs on your own computer.', 'Claude Desktop, Claude Code, VS Code या Cursor इससे केस खेल और लॉग जाँच सकते हैं। आपके कंप्यूटर पर चलता है।', 'Claude Desktop، Claude Code، VS Code یا Cursor اس سے کیس کھیل اور لاگ جانچ سکتے ہیں۔ آپ کے کمپیوٹر پر چلتا ہے۔') }}</p><pre dir="ltr">python mcp_server.py</pre></section>
+<section class="card"><h2>{{ L('Leaderboard API', 'लीडरबोर्ड API', 'لیڈر بورڈ API') }}</h2><p><a href="/submit">{{ L('Submit an agent', 'एजेंट भेजें', 'ایجنٹ بھیجیں') }}</a> · <a href="/api/v1/info">/api/v1/info</a> · <a href="/api/v1/leaderboard">/api/v1/leaderboard</a></p></section>
+<section class="card"><h2>{{ L('Add your own attack', 'अपना हमला जोड़ें', 'اپنا حملہ جوڑیں') }}</h2><p>{{ L('One small Python file in the plugins folder adds a new kind of case.', 'plugins फ़ोल्डर में एक छोटी Python फ़ाइल से नया प्रकार जुड़ जाता है।', 'plugins فولڈر میں ایک چھوٹی Python فائل سے نئی قسم جڑ جاتی ہے۔') }} <a href="{{ REPO_URL }}/blob/main/docs/PLUGINS.md" target="_blank" rel="noopener">PLUGINS.md</a></p></section>
+<section class="card"><h2>{{ L('Train a model', 'मॉडल सिखाइए', 'ماڈل سکھائیں') }}</h2><p>{{ L('A free Colab notebook trains a small open model on public cases and tests it before and after.', 'मुफ़्त Colab नोटबुक छोटे खुले मॉडल को सार्वजनिक केसों पर सिखाती है और पहले-बाद में परखती है।', 'مفت Colab نوٹ بک چھوٹے کھلے ماڈل کو عوامی کیسوں پر سکھاتی ہے اور پہلے اور بعد میں پرکھتی ہے۔') }}</p><a class="btn btn-small" href="https://colab.research.google.com/github/khurramrashidd/LogKotwal/blob/main/notebooks/train_analyst.ipynb" target="_blank" rel="noopener">{{ icon('external', 16) }} Colab</a></section></div>{% endblock %}

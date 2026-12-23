@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}{% from "_icons.html" import icon %}
+{% block title %}{{ L('Find the attacker in the logs', 'लॉग में हमलावर को ढूँढिए', 'لاگ میں حملہ آور کو ڈھونڈیں') }}{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap hero-in"><div>
+  <p class="eyebrow">{{ L('Free practice for people and AI', 'लोगों और AI के लिए मुफ़्त अभ्यास', 'لوگوں اور AI کے لیے مفت مشق') }}</p>
+  <h1>{{ L('One attacker. Hundreds of log lines. Many innocent suspects.', 'एक हमलावर। सैकड़ों पंक्तियाँ। कई मासूम संदिग्ध।', 'ایک حملہ آور۔ سینکڑوں سطریں۔ کئی معصوم مشتبہ۔') }}</h1>
+  <p class="lead">{{ L('Play as a security analyst. Search the logs, look up suspects, name the attacker, prove it, and do not block an innocent customer. Every case is new.', 'सुरक्षा विश्लेषक बनिए। लॉग खोजिए, संदिग्ध देखिए, हमलावर का नाम बताइए, सबूत दीजिए और किसी मासूम ग्राहक को मत रोकिए। हर केस नया है।', 'سیکیورٹی تجزیہ کار بنیں۔ لاگ کھنگالیں، مشتبہ دیکھیں، حملہ آور کا نام بتائیں، ثبوت دیں اور کسی معصوم گاہک کو نہ روکیں۔ ہر کیس نیا ہے۔') }}</p>
+  <div class="row">{{ ui.start('practice', L('Start an easy case', 'आसान केस शुरू करें', 'آسان کیس شروع کریں'), 'play', 'btn-amber', {'level': 'easy'}) }}<a class="btn btn-outline-white" href="/learn">{{ icon('book', 18) }} {{ L('Learn first (5 minutes)', 'पहले सीखें (5 मिनट)', 'پہلے سیکھیں (5 منٹ)') }}</a></div></div>
+  <div class="hero-side"><div class="glass"><p class="eyebrow">{{ L('Daily case', 'आज का केस', 'آج کا کیس') }} · {{ day }}</p>
+    {% if done %}<p class="phrase-big">{{ done.score|pts }}/100</p><p><a class="btn btn-outline-white btn-small" href="/daily">{{ L('See the board', 'सूची देखें', 'فہرست دیکھیں') }}</a></p>
+    {% else %}<p class="phrase-big">{{ L('Same case for everyone. One try.', 'सबके लिए एक ही केस। एक ही मौक़ा।', 'سب کے لیے ایک ہی کیس۔ ایک ہی موقع۔') }}</p><p><a class="btn btn-outline-white btn-small" href="/daily">{{ icon('calendar', 16) }} {{ L('Play today', 'आज खेलें', 'آج کھیلیں') }}</a></p>{% endif %}</div>
+  {% if best %}<div class="glass"><p class="eyebrow">{{ L('Score to beat', 'इसे हराइए', 'اسے ہرائیں') }}</p><p class="phrase-big">{{ best.s.score|pts }}/100</p><p class="small">{{ best.name }}, {{ L('the best agent on the board', 'बोर्ड का सबसे अच्छा एजेंट', 'بورڈ کا بہترین ایجنٹ') }}. <a class="on-dark" href="/leaderboard">{{ L('Leaderboard', 'लीडरबोर्ड', 'لیڈر بورڈ') }}</a></p></div>{% endif %}</div>
+</div></section>
+<section class="wrap section" id="tools">
+{% for title, tiles in [
+ (L('Practise', 'अभ्यास', 'مشق'), [
+  ('/play', 'play', L('Play a case', 'केस खेलें', 'کیس کھیلیں'), L('4 levels, 13 kinds of attack', '4 स्तर, 13 तरह के हमले', '4 سطحیں، 13 قسم کے حملے')),
+  ('/daily', 'calendar', L('Daily case', 'रोज़ का केस', 'روز کا کیس'), L('One shared case a day, with a streak', 'रोज़ एक साझा केस, लगातार दिनों की गिनती', 'روز ایک مشترکہ کیس، لگاتار دنوں کی گنتی')),
+  ('/contest', 'users', L('Class and team contests', 'कक्षा और टीम मुक़ाबले', 'کلاس اور ٹیم مقابلے'), L('Share a code, play the same cases', 'कोड बाँटिए, एक जैसे केस खेलिए', 'کوڈ بانٹیں، ایک جیسے کیس کھیلیں')),
+  ('/exam', 'award', L('Certificate', 'प्रमाणपत्र', 'سرٹیفکیٹ'), L('6 unseen cases, average 70 or more', '6 अनदेखे केस, औसत 70 या ज़्यादा', '6 ان دیکھے کیس، اوسط 70 یا زیادہ'))]),
+ (L('Learn', 'सीखें', 'سیکھیں'), [
+  ('/learn', 'book', L('Lessons', 'पाठ', 'سبق'), L('8 short lessons, each with a case', '8 छोटे पाठ, हर एक के साथ केस', '8 چھوٹے سبق، ہر ایک کے ساتھ کیس')),
+  ('/rules', 'target', L('Rule builder', 'नियम बनाएँ', 'اصول بنائیں'), L('Write a detection rule, test it on 100 cases', 'पहचान का नियम बनाइए, 100 केसों पर परखिए', 'پہچان کا اصول بنائیں، 100 کیسوں پر پرکھیں')),
+  ('/interview', 'chat', L('Interview practice', 'इंटरव्यू अभ्यास', 'انٹرویو مشق'), L('15 real-style analyst questions', 'विश्लेषक के 15 सवाल', 'تجزیہ کار کے 15 سوال')),
+  ('/progress', 'chart', L('My progress', 'मेरी प्रगति', 'میری پیش رفت'), L('Skills, badges, honest confidence', 'हुनर, बैज, ईमानदार भरोसा', 'ہنر، بیج، ایماندار بھروسا'))]),
+ (L('Defend something real', 'असली बचाव', 'اصل دفاع'), [
+  ('/check-logs', 'search', L('Check your own log', 'अपना लॉग जाँचें', 'اپنا لاگ جانچیں'), L('Apache, Nginx, SSH. Nothing is stored.', 'Apache, Nginx, SSH। कुछ सहेजा नहीं जाता।', 'Apache، Nginx، SSH۔ کچھ محفوظ نہیں ہوتا۔')),
+  ('/breaches', 'alert', L('Breaches and exploited bugs', 'डेटा चोरी और ख़तरनाक बग', 'ڈیٹا چوری اور خطرناک بگ'), L('Live public feeds', 'ताज़ा सार्वजनिक जानकारी', 'تازہ عوامی معلومات')),
+  ('/report', 'flag', L('Report an incident', 'घटना की रिपोर्ट', 'واقعے کی رپورٹ'), L('CERT-In 6-hour rule, practice and PDF', 'CERT-In का 6 घंटे का नियम, अभ्यास और PDF', 'CERT-In کا 6 گھنٹے کا اصول، مشق اور PDF')),
+  ('/coach', 'sparkle', L('Coach', 'कोच', 'کوچ'), L('Ask in English, Hindi, Urdu or Hinglish', 'हिंदी, उर्दू, अंग्रेज़ी या Hinglish में पूछिए', 'اردو، ہندی، انگریزی یا Hinglish میں پوچھیں'))]),
+ (L('Test an AI', 'AI को परखें', 'AI کو پرکھیں'), [
+  ('/leaderboard', 'award', L('Leaderboard', 'लीडरबोर्ड', 'لیڈر بورڈ'), L('Rules, AI agents and players', 'नियम, AI एजेंट और खिलाड़ी', 'اصول، AI ایجنٹ اور کھلاڑی')),
+  ('/research', 'chart', L('Research', 'शोध', 'تحقیق'), L('Where agents break', 'एजेंट कहाँ टूटते हैं', 'ایجنٹ کہاں ٹوٹتے ہیں')),
+  ('/submit', 'send', L('Submit an agent', 'एजेंट भेजें', 'ایجنٹ بھیجیں'), L('Hidden cases, marked by the server', 'छिपे केस, सर्वर ख़ुद अंक देता है', 'چھپے کیس، سرور خود نمبر دیتا ہے')),
+  ('/developers', 'code', 'OpenEnv · API · MCP', L('Train and connect your own', 'अपना मॉडल सिखाइए और जोड़िए', 'اپنا ماڈل سکھائیں اور جوڑیں'))]) ] %}
+<h2>{{ title }}</h2><div class="tile-grid home-tiles">{% for href, ic, name, text in tiles %}<a class="card tile" href="{{ href }}">{{ icon(ic, 26) }}<strong>{{ name }}</strong><small>{{ text }}</small></a>{% endfor %}</div>{% endfor %}
+</section>
+<section class="wrap section"><div class="card emergency"><h2>{{ icon('phone', 22) }} {{ L('A real attack right now, in India?', 'भारत में अभी असली हमला?', 'بھارت میں ابھی اصل حملہ؟') }}</h2><div class="row"><a class="btn" href="tel:1930">1930 · {{ L('money fraud', 'पैसे की ठगी', 'پیسے کی ٹھگی') }}</a><a class="btn btn-ghost" href="tel:1800114949">1800-11-4949 · CERT-In</a><a class="btn btn-ghost" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div></div></section>
+{% endblock %}

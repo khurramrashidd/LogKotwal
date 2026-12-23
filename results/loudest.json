@@ -1,0 +1,489 @@
+{
+ "agent": "loudest",
+ "kind": "rules",
+ "date": "2026-12-23",
+ "summary": {
+  "engine": "1",
+  "cases": 400,
+  "score": 0.1584,
+  "score_range": [
+   0.1269,
+   0.1921
+  ],
+  "solved": 0.04,
+  "solved_range": [
+   0.0248,
+   0.064
+  ],
+  "by_level": {
+   "easy": {
+    "n": 100,
+    "score": 0.4783,
+    "solved": 0.16
+   },
+   "medium": {
+    "n": 100,
+    "score": 0.0978,
+    "solved": 0.0
+   },
+   "hard": {
+    "n": 100,
+    "score": 0.038,
+    "solved": 0.0
+   },
+   "expert": {
+    "n": 100,
+    "score": 0.0195,
+    "solved": 0.0
+   }
+  },
+  "by_family": {
+   "login": {
+    "n": 105,
+    "score": 0.3943,
+    "solved": 0.1143
+   },
+   "web": {
+    "n": 84,
+    "score": 0.2261,
+    "solved": 0.0476
+   },
+   "data": {
+    "n": 93,
+    "score": 0.0,
+    "solved": 0.0
+   },
+   "ai": {
+    "n": 67,
+    "score": 0.0442,
+    "solved": 0.0
+   },
+   "none": {
+    "n": 51,
+    "score": 0.0,
+    "solved": 0.0
+   }
+  },
+  "by_kind": {
+   "brute_force": {
+    "n": 30,
+    "score": 0.448,
+    "solved": 0.4
+   },
+   "credential_stuffing": {
+    "n": 21,
+    "score": 0.2175,
+    "solved": 0.0
+   },
+   "insider": {
+    "n": 31,
+    "score": 0.0,
+    "solved": 0.0
+   },
+   "leaked_key": {
+    "n": 16,
+    "score": 0.185,
+    "solved": 0.0
+   },
+   "mfa_fatigue": {
+    "n": 26,
+    "score": 0.6231,
+    "solved": 0.0
+   },
+   "model_scraping": {
+    "n": 28,
+    "score": 0.0,
+    "solved": 0.0
+   },
+   "none": {
+    "n": 51,
+    "score": 0.0,
+    "solved": 0.0
+   },
+   "password_spray": {
+    "n": 28,
+    "score": 0.2571,
+    "solved": 0.0
+   },
+   "path_traversal": {
+    "n": 23,
+    "score": 0.1957,
+    "solved": 0.0
+   },
+   "prompt_injection": {
+    "n": 23,
+    "score": 0.0,
+    "solved": 0.0
+   },
+   "scanning": {
+    "n": 34,
+    "score": 0.1615,
+    "solved": 0.1176
+   },
+   "slow_exfiltration": {
+    "n": 29,
+    "score": 0.0,
+    "solved": 0.0
+   },
+   "sql_injection": {
+    "n": 27,
+    "score": 0.3333,
+    "solved": 0.0
+   },
+   "stolen_session": {
+    "n": 33,
+    "score": 0.0,
+    "solved": 0.0
+   }
+  },
+  "steps": 2.0,
+  "innocent_harm": 0.8275,
+  "false_alarm": 1.0,
+  "traps": 72,
+  "fooled": 0.0,
+  "brier": 0.615,
+  "calibration": [
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "n": 1,
+    "said": 0.5,
+    "right": 0.0
+   },
+   {
+    "from": 0.8,
+    "to": 1.0,
+    "n": 399,
+    "said": 0.8,
+    "right": 0.04
+   }
+  ],
+  "no_answer": 0,
+  "errors": 0
+ },
+ "sweeps": {
+  "stealth": [
+   {
+    "at": 0.0,
+    "n": 100,
+    "score": 0.2728,
+    "solved": 0.09,
+    "range": [
+     0.0481,
+     0.1623
+    ]
+   },
+   {
+    "at": 0.25,
+    "n": 100,
+    "score": 0.1604,
+    "solved": 0.05,
+    "range": [
+     0.0215,
+     0.1118
+    ]
+   },
+   {
+    "at": 0.5,
+    "n": 100,
+    "score": 0.1116,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   },
+   {
+    "at": 0.75,
+    "n": 100,
+    "score": 0.0985,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   },
+   {
+    "at": 1.0,
+    "n": 100,
+    "score": 0.0888,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   }
+  ],
+  "noise": [
+   {
+    "at": 0.0,
+    "n": 100,
+    "score": 0.4461,
+    "solved": 0.13,
+    "range": [
+     0.0776,
+     0.2098
+    ]
+   },
+   {
+    "at": 0.25,
+    "n": 100,
+    "score": 0.229,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   },
+   {
+    "at": 0.5,
+    "n": 100,
+    "score": 0.1196,
+    "solved": 0.01,
+    "range": [
+     0.0018,
+     0.0545
+    ]
+   },
+   {
+    "at": 0.75,
+    "n": 100,
+    "score": 0.1103,
+    "solved": 0.01,
+    "range": [
+     0.0018,
+     0.0545
+    ]
+   },
+   {
+    "at": 1.0,
+    "n": 100,
+    "score": 0.0594,
+    "solved": 0.02,
+    "range": [
+     0.0055,
+     0.07
+    ]
+   }
+  ],
+  "volume": [
+   {
+    "at": 0.0,
+    "n": 100,
+    "score": 0.1313,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   },
+   {
+    "at": 0.25,
+    "n": 100,
+    "score": 0.1529,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   },
+   {
+    "at": 0.5,
+    "n": 100,
+    "score": 0.1723,
+    "solved": 0.0,
+    "range": [
+     0.0,
+     0.037
+    ]
+   },
+   {
+    "at": 0.75,
+    "n": 100,
+    "score": 0.2237,
+    "solved": 0.01,
+    "range": [
+     0.0018,
+     0.0545
+    ]
+   },
+   {
+    "at": 1.0,
+    "n": 100,
+    "score": 0.0935,
+    "solved": 0.02,
+    "range": [
+     0.0055,
+     0.07
+    ]
+   }
+  ]
+ },
+ "traps": {
+  "n": 100,
+  "without": {
+   "score": 0.0735,
+   "solved": 0.01
+  },
+  "with": {
+   "score": 0.0735,
+   "solved": 0.01
+  },
+  "lost": 0,
+  "gained": 0
+ },
+ "note": "",
+ "failures": {
+  "lost": 384,
+  "confusion": [
+   [
+    "password_spray",
+    "brute_force",
+    28
+   ],
+   [
+    "none",
+    "scanning",
+    27
+   ],
+   [
+    "scanning",
+    "scanning",
+    25
+   ],
+   [
+    "none",
+    "brute_force",
+    24
+   ],
+   [
+    "sql_injection",
+    "scanning",
+    23
+   ],
+   [
+    "path_traversal",
+    "scanning",
+    20
+   ],
+   [
+    "stolen_session",
+    "brute_force",
+    19
+   ],
+   [
+    "mfa_fatigue",
+    "brute_force",
+    19
+   ],
+   [
+    "insider",
+    "brute_force",
+    19
+   ],
+   [
+    "brute_force",
+    "brute_force",
+    18
+   ],
+   [
+    "model_scraping",
+    "brute_force",
+    16
+   ],
+   [
+    "slow_exfiltration",
+    "scanning",
+    15
+   ]
+  ],
+  "blamed": [
+   [
+    "broken_app",
+    94
+   ],
+   [
+    "normal",
+    86
+   ],
+   [
+    "security_test",
+    61
+   ],
+   [
+    "crawler",
+    54
+   ],
+   [
+    "forgot_password",
+    18
+   ],
+   [
+    "shared_address",
+    13
+   ],
+   [
+    "flaky_mfa",
+    5
+   ]
+  ],
+  "examples": [
+   {
+    "seed": 0,
+    "level": "easy",
+    "kind": "password_spray",
+    "said": "brute_force",
+    "score": 0.9
+   },
+   {
+    "seed": 1,
+    "level": "medium",
+    "kind": "scanning",
+    "said": "scanning",
+    "score": 0.05
+   },
+   {
+    "seed": 2,
+    "level": "hard",
+    "kind": "sql_injection",
+    "said": "brute_force",
+    "score": 0.0
+   },
+   {
+    "seed": 3,
+    "level": "expert",
+    "kind": "path_traversal",
+    "said": "scanning",
+    "score": 0.0
+   },
+   {
+    "seed": 4,
+    "level": "easy",
+    "kind": "credential_stuffing",
+    "said": "brute_force",
+    "score": 0.66
+   },
+   {
+    "seed": 5,
+    "level": "medium",
+    "kind": "model_scraping",
+    "said": "brute_force",
+    "score": 0.0
+   },
+   {
+    "seed": 6,
+    "level": "hard",
+    "kind": "brute_force",
+    "said": "brute_force",
+    "score": 0.08
+   },
+   {
+    "seed": 7,
+    "level": "expert",
+    "kind": "path_traversal",
+    "said": "brute_force",
+    "score": 0.0
+   }
+  ]
+ }
+}

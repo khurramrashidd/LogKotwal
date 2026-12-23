@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_icons.html" import icon %}{% block title %}{{ c.score|pts }}/100{% endblock %}
+{% block description %}{{ L('Can you find the attacker in the logs?', 'क्या आप लॉग में हमलावर को ढूँढ सकते हैं?', 'کیا آپ لاگ میں حملہ آور کو ڈھونڈ سکتے ہیں؟') }}{% endblock %}
+{% block ogimage %}{{ APP_URL }}/s/{{ token }}.png{% endblock %}
+{% block content %}<div class="wrap narrow section center"><img class="share-img" src="/s/{{ token }}.png?lang={{ lang }}" width="1200" height="630" alt="{{ c.score|pts }}/100, {{ tr(C.LEVELS[c.level]) }}"><h1>{{ L('Your turn', 'अब आपकी बारी', 'اب آپ کی باری') }}</h1><p>{{ L('Hundreds of log lines, one attacker, many innocent suspects.', 'सैकड़ों पंक्तियाँ, एक हमलावर, कई मासूम संदिग्ध।', 'سینکڑوں سطریں، ایک حملہ آور، کئی معصوم مشتبہ۔') }}</p><a class="btn btn-amber" href="{{ '/daily' if c.mode == 'daily' else '/play' }}">{{ icon('play', 18) }} {{ L('Play now', 'अभी खेलें', 'ابھی کھیلیں') }}</a></div>{% endblock %}

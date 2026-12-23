@@ -1,0 +1,32 @@
+{% from "_icons.html" import icon %}
+{% macro head(title, sub='', ic='') -%}
+<section class="pagehead"><div class="wrap"><h1>{% if ic %}{{ icon(ic, 30) }} {% endif %}{{ title }}</h1>{% if sub %}<p class="lead">{{ sub }}</p>{% endif %}</div></section>
+{%- endmacro %}
+{% macro inp(name, label, type='text', ph='', value='', extra='', hint='') -%}
+<label class="field"><span>{{ label }}</span><input type="{{ type }}" name="{{ name }}" placeholder="{{ ph }}" value="{{ value }}" {{ extra|safe }}>{% if hint %}<small class="muted">{{ hint }}</small>{% endif %}</label>
+{%- endmacro %}
+{% macro area(name, label, rows=4, ph='', max=4000, value='', extra='') -%}
+<label class="field"><span>{{ label }}</span><textarea name="{{ name }}" rows="{{ rows }}" maxlength="{{ max }}" placeholder="{{ ph }}" {{ extra|safe }}>{{ value }}</textarea></label>
+{%- endmacro %}
+{% macro sel(name, label, options, value='', extra='') -%}
+<label class="field"><span>{{ label }}</span><select name="{{ name }}" {{ extra|safe }}>{% for v, t in options %}<option value="{{ v }}"{{ ' selected' if v|string == value|string }}>{{ t }}</option>{% endfor %}</select></label>
+{%- endmacro %}
+{% macro yes(name, label) -%}<label class="checkline"><input type="checkbox" name="{{ name }}" value="1"> <span>{{ label }}</span></label>{%- endmacro %}
+{% macro tool(name, cls='', id='') -%}
+<form class="tool {{ cls }}" data-tool="{{ name }}"{{ " data-rule" if name == "rule" }}{% if id %} id="{{ id }}"{% endif %} novalidate>
+{{ caller() }}
+<p class="tool-err" data-err role="alert" hidden></p></form>
+<div class="tool-out" data-out="{{ name }}" aria-live="polite"></div>
+{%- endmacro %}
+{% macro go(text, ic='sparkle', cls='') -%}<button class="btn {{ cls }}" type="submit">{{ icon(ic, 18) }} <span>{{ text }}</span></button>{%- endmacro %}
+{% macro start(mode, text, ic='play', cls='', extra={}) -%}
+<form method="post" action="/play/start" class="inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="mode" value="{{ mode }}"><input type="hidden" name="back" value="{{ request.path }}">{% for k, v in extra.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}<button class="btn {{ cls }}">{{ icon(ic, 18) }} {{ text }}</button></form>
+{%- endmacro %}
+{% macro post(action, back='') -%}<form method="post" action="{{ action }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="{{ back or request.path }}">{{ caller() }}</form>{%- endmacro %}
+{% macro levels(name='level', value='easy', mixed=False) -%}
+<label class="field"><span>{{ L('Level', 'स्तर', 'سطح') }}</span><select name="{{ name }}">{% if mixed %}<option value="mixed">{{ L('Mixed', 'मिला-जुला', 'ملا جلا') }}</option>{% endif %}{% for k in LEVELS %}<option value="{{ k }}"{{ ' selected' if k == value }}>{{ tr(C.LEVELS[k]) }}</option>{% endfor %}</select></label>
+{%- endmacro %}
+{% macro families(name='family', value='', any=True) -%}
+<label class="field"><span>{{ L('Kind of attack', 'हमले का प्रकार', 'حملے کی قسم') }}</span><select name="{{ name }}">{% if any %}<option value="">{{ L('Any', 'कोई भी', 'کوئی بھی') }}</option>{% endif %}{% for k in FAMILIES %}<option value="{{ k }}"{{ ' selected' if k == value }}>{{ tr(C.FAMILIES[k]) }}</option>{% endfor %}</select></label>
+{%- endmacro %}
+{% macro meter(v) -%}<span class="meter" role="img" aria-label="{{ v|pct }}"><i style="width:{{ (100 * (v or 0))|round(1) }}%"></i></span>{%- endmacro %}

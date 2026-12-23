@@ -1,0 +1,62 @@
+{% from "_icons.html" import icon %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% endblock %} · {{ APP_NAME }} by Ibtidaa Tech</title>
+<meta name="description" content="{% block description %}{{ L('Practise finding attackers in made-up server logs, and test AI agents on the same cases. Free, in English, Hindi and Urdu.', 'बनावटी सर्वर लॉग में हमलावर ढूँढने का अभ्यास कीजिए और उन्हीं केसों पर AI एजेंट परखिए। मुफ़्त।', 'بناوٹی سرور لاگ میں حملہ آور ڈھونڈنے کی مشق کریں اور انہی کیسوں پر AI ایجنٹ پرکھیں۔ مفت۔') }}{% endblock %}">
+<meta name="theme-color" content="#0F4784">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="{{ self.title() }} · {{ APP_NAME }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{% block ogimage %}{{ APP_URL }}/static/img/og-card.png{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ ASSET_V }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lk.css') }}?v={{ ASSET_V }}">
+{% block head %}{% endblock %}
+<script>try{var th=localStorage.getItem('pd_theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
+</head>
+<body class="lang-{{ lang }}">
+<a class="skip" href="#main">{{ L('Skip to content', 'सीधे सामग्री पर जाएँ', 'سیدھے مواد پر جائیں') }}</a>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/" aria-label="{{ APP_NAME }}"><img src="/static/img/logo.svg" width="40" height="40" alt=""><span class="brand-text"><strong>{{ APP_NAME }}</strong><small>by Ibtidaa Tech</small></span></a>
+  <nav class="mainnav" aria-label="Main">
+    {% for href, ic, name in [('/play', 'play', L('Play', 'खेलें', 'کھیلیں')), ('/daily', 'calendar', L('Daily', 'रोज़ का', 'روز کا')), ('/learn', 'book', L('Learn', 'सीखें', 'سیکھیں')), ('/leaderboard', 'award', L('Leaderboard', 'लीडरबोर्ड', 'لیڈر بورڈ')), ('/breaches', 'alert', L('Breaches', 'डेटा चोरी', 'ڈیٹا چوری')), ('/report', 'flag', L('Report', 'रिपोर्ट', 'رپورٹ')), ('/#tools', 'box', L('All tools', 'सभी टूल', 'تمام ٹولز'))] %}
+    <a href="{{ href }}" class="{{ 'on' if request.path.startswith(href) }}">{{ icon(ic, 18) }}<span>{{ name }}</span></a>{% endfor %}
+  </nav>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="{{ L('Language', 'भाषा', 'زبان') }}">{% for code, name in LANGS.items() %}<a href="{{ lang_url(code) }}" lang="{{ code }}" class="{{ 'on' if code == lang }}">{{ name }}</a>{% endfor %}</div>
+    <button class="iconbtn" type="button" data-theme-toggle aria-label="{{ L('Light or dark', 'हल्का या गहरा', 'ہلکا یا گہرا') }}">{{ icon('moon', 18) }}</button>
+    {% if user %}<a class="iconbtn" href="/progress">{{ icon('user', 18) }}<span class="hide-sm">{{ user.name|truncate(14, True, '…') }}</span></a>{% if user.admin %}<a class="iconbtn" href="/admin" aria-label="Admin">{{ icon('shield', 18) }}</a>{% endif %}
+    {% else %}<a class="iconbtn" href="/login">{{ icon('user', 18) }}<span class="hide-sm">{{ L('Sign in', 'साइन-इन', 'سائن اِن') }}</span></a>{% endif %}
+    <button class="iconbtn install" type="button" data-install hidden aria-label="{{ L('Install app', 'ऐप इंस्टॉल करें', 'ایپ انسٹال کریں') }}">{{ icon('install', 18) }}</button>
+  </div>
+</div></header>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="wrap flashes" role="status">{% for cat, m in msgs %}<p class="flash flash-{{ cat }}">{{ m }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+<main id="main">{% block content %}{% endblock %}</main>
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+{% if request.path != '/coach' and not request.path.startswith('/case/') %}<a class="coach-fab" href="/coach">{{ icon('chat', 20) }} <span>{{ L('Ask the coach', 'कोच से पूछें', 'کوچ سے پوچھیں') }}</span></a>{% endif %}
+<footer class="footer"><div class="wrap footer-in">
+  <div class="footer-brand"><a href="{{ COMPANY.website }}" target="_blank" rel="noopener"><img src="/static/img/ibtidaa-logo-card.png" alt="Ibtidaa Tech" width="150" height="55" loading="lazy"></a>
+    <p><strong>{{ L('Made by Ibtidaa Tech', 'Ibtidaa Tech ने बनाया', 'Ibtidaa Tech نے بنایا') }}</strong><br>{{ COMPANY.tagline }}</p>
+    <p class="small"><a class="inline" href="tel:14416">{{ icon('phone', 14) }} {{ L('Feeling low? Tele-MANAS 14416', 'मन भारी है? टेली-मानस 14416', 'دل بوجھل ہے؟ ٹیلی مانس 14416') }}</a></p>
+    <p class="small"><a class="inline" href="tel:1930">{{ icon('phone', 14) }} {{ L('Lost money to fraud? 1930', 'ठगी में पैसे गए? 1930', 'فراڈ میں پیسے گئے؟ 1930') }}</a></p></div>
+  <div><h3>{{ L('Practise', 'अभ्यास', 'مشق') }}</h3><a href="/play">{{ L('Play a case', 'केस खेलें', 'کیس کھیلیں') }}</a><a href="/daily">{{ L('Daily case', 'रोज़ का केस', 'روز کا کیس') }}</a><a href="/contest">{{ L('Class and team contests', 'कक्षा और टीम मुक़ाबले', 'کلاس اور ٹیم مقابلے') }}</a><a href="/exam">{{ L('Certificate', 'प्रमाणपत्र', 'سرٹیفکیٹ') }}</a><a href="/interview">{{ L('Interview practice', 'इंटरव्यू अभ्यास', 'انٹرویو مشق') }}</a><a href="/progress">{{ L('My progress', 'मेरी प्रगति', 'میری پیش رفت') }}</a></div>
+  <div><h3>{{ L('Defend', 'बचाव', 'دفاع') }}</h3><a href="/check-logs">{{ L('Check your own log', 'अपना लॉग जाँचें', 'اپنا لاگ جانچیں') }}</a><a href="/rules">{{ L('Rule builder', 'नियम बनाएँ', 'اصول بنائیں') }}</a><a href="/breaches">{{ L('Breaches and exploited bugs', 'डेटा चोरी और ख़तरनाक बग', 'ڈیٹا چوری اور خطرناک بگ') }}</a><a href="/report">{{ L('Report an incident', 'घटना की रिपोर्ट', 'واقعے کی رپورٹ') }}</a></div>
+  <div><h3>{{ L('For AI', 'AI के लिए', 'AI کے لیے') }}</h3><a href="/leaderboard">{{ L('Leaderboard', 'लीडरबोर्ड', 'لیڈر بورڈ') }}</a><a href="/research">{{ L('Research', 'शोध', 'تحقیق') }}</a><a href="/submit">{{ L('Submit an agent', 'एजेंट भेजें', 'ایجنٹ بھیجیں') }}</a><a href="/developers">API · OpenEnv · MCP</a><a href="/dataset.zip">{{ L('Dataset (ZIP)', 'डेटासेट (ZIP)', 'ڈیٹاسیٹ (ZIP)') }}</a></div>
+  <div><h3>{{ COMPANY.name }}</h3><a href="/about">{{ L('About, method and privacy', 'परिचय, तरीक़ा और निजता', 'تعارف، طریقہ اور رازداری') }}</a><a href="/feedback">{{ L('Feedback', 'फ़ीडबैक', 'فیڈبیک') }}</a>{% for n, u in SISTER_APPS.items() %}<a href="{{ u }}" target="_blank" rel="noopener">{{ n }}</a>{% endfor %}
+    <div class="sdg-badges"><a href="/about#sdg" class="sdg" style="--sdg: #FD6925">SDG 9</a><a href="/about#sdg" class="sdg" style="--sdg: #00689D">SDG 16</a><a href="/about#sdg" class="sdg" style="--sdg: #C5192D">SDG 4</a></div>
+    <p class="small muted">v{{ APP_VERSION }} · <a class="inline" href="{{ REPO_URL }}" rel="noopener" target="_blank">{{ L('Source code', 'सोर्स कोड', 'سورس کوڈ') }}</a></p></div>
+</div><div class="wrap"><p class="small disclaimer">{{ icon('shield', 14) }} {{ L('Every organisation, person and address in the cases is made up. LogKotwal teaches defence only and is not connected with CERT-In or any government body.', 'केसों का हर संगठन, व्यक्ति और पता बनावटी है। LogKotwal सिर्फ़ बचाव सिखाता है और CERT-In या किसी सरकारी संस्था से जुड़ा नहीं है।', 'کیسوں کا ہر ادارہ، شخص اور پتہ بناوٹی ہے۔ LogKotwal صرف دفاع سکھاتا ہے اور CERT-In یا کسی سرکاری ادارے سے جڑا نہیں ہے۔') }}</p></div></footer>
+<script>window.PD={lang:"{{ lang }}",speech:"{{ speech_lang }}",csrf:"{{ csrf }}",signedIn:{{ 'true' if user else 'false' }},uid:{{ (user.id[:8] if user else '')|tojson }},i18n:{{ {
+ 'copied': L('Copied', 'कॉपी हुआ', 'کاپی ہو گیا'), 'working': L('Working...', 'काम जारी है...', 'کام جاری ہے...'), 'fail': L('No connection. Please try again.', 'कनेक्शन नहीं है। दोबारा कोशिश कीजिए।', 'کنکشن نہیں ہے۔ دوبارہ کوشش کریں۔'), 'noVoice': L('This browser cannot read aloud.', 'यह ब्राउज़र पढ़कर नहीं सुना सकता।', 'یہ براؤزر پڑھ کر نہیں سنا سکتا۔')
+}|tojson }}};</script>
+<script src="{{ url_for('static', filename='js/app.js') }}?v={{ ASSET_V }}" defer></script>
+<script src="{{ url_for('static', filename='js/lk.js') }}?v={{ ASSET_V }}" defer></script>
+</body></html>
