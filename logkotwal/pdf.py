@@ -7,7 +7,7 @@ from datetime import datetime
 
 from fpdf import FPDF
 
-from . import APP_NAME, APP_URL, COMPANY, FONTS, STATIC, content
+from . import APP_NAME, APP_URL, COMPANY, FONTS, STATIC, content, pdfium
 from .content import tr
 
 NAVY, AMBER, INK, MUTED, RED, SOFT = (15, 71, 132), (242, 169, 59), (20, 35, 31), (91, 107, 122), (179, 38, 30), (238, 243, 250)
@@ -143,11 +143,7 @@ def card(c: dict, lang: str = "en") -> bytes:
     pdf.set_y(pdf.h - 19)
     pdf.line_of(tr(("Can you find the attacker in the logs?", "क्या आप लॉग में हमलावर को ढूँढ सकते हैं?", "کیا آپ لاگ میں حملہ آور کو ڈھونڈ سکتے ہیں؟"), lang), 10, True, (255, 226, 176))
     pdf.line_of(APP_URL.replace("https://", ""), 9, False, (205, 221, 242))
-    import pymupdf
-
-    with pymupdf.open(stream=bytes(pdf.output()), filetype="pdf") as doc:
-        page = doc[0]
-        return page.get_pixmap(matrix=pymupdf.Matrix(1200 / page.rect.width, 1200 / page.rect.width), alpha=False).tobytes("png")
+    return pdfium.first_page_png(bytes(pdf.output()), 1200)
 
 
 def card_title(c: dict, lang: str) -> str:
