@@ -181,4 +181,9 @@ notebooks/              Colab training notebook
 tests/                  113 tests
 ```
 
-MIT licence. Built by [Khurram Rashid](https://www.linkedin.com/in/khurramrashidd), Ibtidaa Tech · ibtidaatech@gmail.com
+## Licence
+
+© 2026 Ibtidaa Tech. All rights reserved. The code is here to read. To use, copy or change it, ask ibtidaatech@gmail.com
+first. Parts made by others keep their own licences. See [LICENSE](LICENSE).
+
+Built by [Khurram Rashid](https://www.linkedin.com/in/khurramrashidd), Ibtidaa Tech · ibtidaatech@gmail.com

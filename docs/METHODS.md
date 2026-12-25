@@ -57,7 +57,7 @@ AI models have not been run by the author yet. This report will gain rows only f
 - The logs are made up. Real logs are larger, messier and tied to systems this engine does not model. A good score is not evidence that an agent
   is safe at work.
 - One attack per case, one time window, English log text.
-- The engine is open source. An agent trained on it learns its habits, even though hidden seeds are new. State the training data.
+- The engine's code is public. An agent trained on it learns its habits, even though hidden seeds are new. State the training data.
 - The veteran's author also wrote the cases. Treat it as a strong reference, not as typical rules.
 - With 40 cases the 95% range is wide (often 8 to 12 points each way). Do not rank agents whose ranges overlap.
 - Weights and penalties are the author's choice, not a standard.
